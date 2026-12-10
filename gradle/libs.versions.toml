@@ -1,0 +1,31 @@
+[versions]
+springboot = "4.1.1"
+mapstruct = "1.6.3"
+liquibaseext = "4.33.0"
+testcontainers = "1.21.3"
+restassured = "6.0.0"
+jackson = "2.22.3"
+wiremock = "3.13.2"
+
+[libraries]
+
+springboot-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "springboot"}
+springboot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation", version.ref = "springboot"}
+springboot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "springboot"}
+springboot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springboot"}
+springboot-starter-liquibase = { module = "org.springframework.boot:spring-boot-starter-liquibase", version.ref = "springboot"}
+liquibase-ext = { module = 'org.liquibase.ext:liquibase-mongodb', version.ref = 'liquibaseext'}
+springboot-starter-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server", version.ref = "springboot"}
+springboot-starter-kafka = { module = "org.springframework.kafka:spring-kafka", version.ref = "springboot"}
+springboot-starter-mongodb = { module = "org.springframework.boot:spring-boot-starter-data-mongodb", version.ref = "springboot"}
+
+mapstruct = { module = 'org.mapstruct:mapstruct', version.ref = "mapstruct" }
+mapstruct-annotation-processor = { module = 'org.mapstruct:mapstruct-processor', version.ref = "mapstruct"}
+
+testcontainers-junit-jupiter = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers"}
+testcontainers-mongodb = { module = "org.testcontainers:mongodb", version.ref = "testcontainers"}
+testcontainers-kafka = { module = "org.testcontainers:kafka", version.ref = "testcontainers"}
+wiremock = {module = "org.wiremock:wiremock-standalone", version.ref = "wiremock"}
+
+restassured = { module = "io.rest-assured:rest-assured", version.ref = "restassured"}
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson"}

@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version libs.versions.springboot
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.inno'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    gradlePluginPortal()
+}
+
+dependencies {
+    implementation libs.springboot.starter
+    implementation libs.springboot.starter.liquibase
+    implementation libs.liquibase.ext
+    implementation libs.springboot.starter.validation
+    implementation libs.springboot.starter.web
+    implementation libs.mapstruct
+    implementation libs.springboot.starter.oauth2.resource.server
+    implementation libs.springboot.starter.kafka
+
+    implementation libs.springboot.starter.mongodb
+
+    annotationProcessor libs.mapstruct.annotation.processor
+
+    testImplementation libs.springboot.starter.test
+
+    testImplementation libs.testcontainers.junit.jupiter
+    testImplementation libs.testcontainers.mongodb
+    testImplementation libs.testcontainers.kafka
+    testImplementation libs.wiremock
+    testImplementation libs.restassured
+    testImplementation libs.jackson.databind
+}
+
+tasks.named('bootJar') {
+    archiveFileName = 'payment-service.jar'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
