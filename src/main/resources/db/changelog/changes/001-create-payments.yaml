@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-payments-collection
+      author: payment-service
+      comment: Create payments collection with schema validation
+      changes:
+        - createCollection:
+            collectionName: payments
+            options: |
+              {
+                validator: {
+                  $jsonSchema: {
+                    bsonType: "object",
+                    required: [
+                      "_id",
+                      "order_id",
+                      "user_id",
+                      "status",
+                      "timestamp",
+                      "payment_amount"
+                    ],
+                    properties: {
+                      _id: {
+                        bsonType: "string"
+                      },
+                      order_id: {
+                        bsonType: "long"
+                      },
+                      user_id: {
+                        bsonType: "binData"
+                      },
+                      status: {
+                        bsonType: "string"
+                      },
+                      timestamp: {
+                        bsonType: "date"
+                      },
+                      payment_amount: {
+                        bsonType: "decimal",
+                        minimum: 0.01
+                      }
+                    }
+                  }
+                },
+                validationLevel: "strict",
+                validationAction: "error"
+              }
+
+      rollback:
+        - dropCollection:
+            collectionName: payments

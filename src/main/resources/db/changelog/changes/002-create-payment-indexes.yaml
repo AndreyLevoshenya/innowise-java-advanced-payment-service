@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-payment-indexes
+      author: payment-service
+      changes:
+
+        # User payments and user statistics
+        - createIndex:
+            collectionName: payments
+            keys: '{ user_id: 1, status: 1, timestamp: 1 }'
+            options: '{ name: "idx_payments_user_status_timestamp" }'
+
+        # Payments by order
+        - createIndex:
+            collectionName: payments
+            keys: '{ order_id: 1 }'
+            options: '{ name: "idx_payments_order" }'
+
+        # Payments by status and date range (admin statistics)
+        - createIndex:
+            collectionName: payments
+            keys: '{ status: 1, timestamp: 1 }'
+            options: '{ name: "idx_payments_status_timestamp" }'
+
+      rollback:
+        - dropIndex:
+            collectionName: payments
+            keys: '{ user_id: 1, status: 1, timestamp: 1 }'
+
+        - dropIndex:
+            collectionName: payments
+            keys: '{ order_id: 1 }'
+
+        - dropIndex:
+            collectionName: payments
+            keys: '{ status: 1, timestamp: 1 }'
