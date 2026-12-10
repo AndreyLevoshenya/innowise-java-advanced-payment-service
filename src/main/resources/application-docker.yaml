@@ -1,0 +1,36 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/payment_db}
+      uuid-representation: standard
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    url: ${MONGODB_URI:mongodb://localhost:27017/payment_db}
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: file:${JWT_PUBLIC_KEY_PATH}
+
+app:
+  kafka:
+    topics:
+      payment-created: CREATE_PAYMENT
+
+random-number:
+  api:
+    base-url: ${RANDOM_NUMBER_API:https://www.random.org}
