@@ -34,3 +34,16 @@ app:
 random-number:
   api:
     base-url: ${RANDOM_NUMBER_API:https://www.random.org}
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    db:
+      enabled: false

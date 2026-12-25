@@ -21,7 +21,7 @@ dependencies {
     implementation libs.mapstruct
     implementation libs.springboot.starter.oauth2.resource.server
     implementation libs.springboot.starter.kafka
-
+    implementation libs.springboot.starter.actuator
     implementation libs.springboot.starter.mongodb
 
     annotationProcessor libs.mapstruct.annotation.processor
