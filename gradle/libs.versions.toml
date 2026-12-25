@@ -4,7 +4,6 @@ mapstruct = "1.6.3"
 liquibaseext = "4.33.0"
 testcontainers = "1.21.3"
 restassured = "6.0.0"
-jackson = "2.22.3"
 wiremock = "3.13.2"
 
 [libraries]
@@ -16,7 +15,7 @@ springboot-starter-web = { module = "org.springframework.boot:spring-boot-starte
 springboot-starter-liquibase = { module = "org.springframework.boot:spring-boot-starter-liquibase", version.ref = "springboot"}
 liquibase-ext = { module = 'org.liquibase.ext:liquibase-mongodb', version.ref = 'liquibaseext'}
 springboot-starter-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server", version.ref = "springboot"}
-springboot-starter-kafka = { module = "org.springframework.kafka:spring-kafka", version.ref = "springboot"}
+springboot-starter-kafka = { module = "org.springframework.boot:spring-boot-starter-kafka", version.ref = "springboot" }
 springboot-starter-mongodb = { module = "org.springframework.boot:spring-boot-starter-data-mongodb", version.ref = "springboot"}
 
 mapstruct = { module = 'org.mapstruct:mapstruct', version.ref = "mapstruct" }
@@ -28,4 +27,4 @@ testcontainers-kafka = { module = "org.testcontainers:kafka", version.ref = "tes
 wiremock = {module = "org.wiremock:wiremock-standalone", version.ref = "wiremock"}
 
 restassured = { module = "io.rest-assured:rest-assured", version.ref = "restassured"}
-jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson"}
+springboot-starter-jackson = { module = "org.springframework.boot:spring-boot-starter-jackson", version.ref = "springboot" }

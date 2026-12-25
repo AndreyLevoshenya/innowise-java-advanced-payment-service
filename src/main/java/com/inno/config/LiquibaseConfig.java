@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Configuration;
 public class LiquibaseConfig {
 
     @Bean
-    public ApplicationRunner liquibaseRunner(@Value("${spring.data.mongodb.uri}") String mongoUri) {
+    public ApplicationRunner liquibaseRunner(@Value("${spring.mongodb.uri}") String mongoUri) {
         return args -> {
 
             try (Database database = DatabaseFactory.getInstance()
