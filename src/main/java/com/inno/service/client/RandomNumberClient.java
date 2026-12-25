@@ -10,10 +10,9 @@ public class RandomNumberClient {
     private final RestClient restClient;
 
     public RandomNumberClient(
-            RestClient.Builder builder,
             @Value("${random-number.api.base-url:https://www.random.org}") String baseUrl
     ) {
-        this.restClient = builder
+        this.restClient = RestClient.builder()
                 .baseUrl(baseUrl)
                 .build();
     }

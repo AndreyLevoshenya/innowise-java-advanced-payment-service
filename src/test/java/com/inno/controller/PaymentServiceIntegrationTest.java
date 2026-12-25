@@ -1,7 +1,7 @@
 package com.inno.controller;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.inno.repository.PaymentRepository;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
@@ -57,7 +57,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 @Testcontainers
 @Import(PaymentServiceIntegrationTest.TestSecurityConfig.class)
 class PaymentServiceIntegrationTest {
-
+    @Autowired
+    private ObjectMapper objectMapper;
     @Container
     static final MongoDBContainer MONGO = new MongoDBContainer(DockerImageName.parse("mongo:7.0"));
     @Container
@@ -75,13 +76,11 @@ class PaymentServiceIntegrationTest {
     private int port;
     @Autowired
     private PaymentRepository paymentRepository;
-    @Autowired
-    private ObjectMapper objectMapper;
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
-        registry.add("spring.data.mongodb.uri", MONGO::getReplicaSetUrl);
-        registry.add("spring.data.mongodb.uuid-representation", () -> "standard");
+        registry.add("spring.mongodb.uri", MONGO::getReplicaSetUrl);
+        registry.add("spring.mongodb.representation.uuid", () -> "standard");
         registry.add("spring.liquibase.enabled", () -> "false");
         registry.add("app.liquibase.enabled", () -> "false");
         registry.add("spring.kafka.bootstrap-servers", KAFKA::getBootstrapServers);
@@ -240,7 +239,7 @@ class PaymentServiceIntegrationTest {
                 .get("/api/v1/payments/me/total")
                 .then()
                 .statusCode(200)
-                .body(equalTo(10.25F));
+                .body(equalTo(String.valueOf(10.25F)));
     }
 
     @Test
