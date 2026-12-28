@@ -17,7 +17,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          public-key-location: file:${JWT_PUBLIC_KEY_PATH}
+          public-key-location: ${JWT_PUBLIC_KEY_PATH}
 
 app:
   kafka:

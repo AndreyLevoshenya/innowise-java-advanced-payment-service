@@ -38,6 +38,7 @@ dependencies {
 
 tasks.named('bootJar') {
     archiveFileName = 'payment-service.jar'
+    requiresUnpack '**/liquibase-mongodb-*.jar'
 }
 
 tasks.named('test') {

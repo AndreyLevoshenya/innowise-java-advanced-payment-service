@@ -5,9 +5,7 @@ spring:
       uuid: standard
 
   liquibase:
-    enabled: true
-    change-log: classpath:db/changelog/db.changelog-master.yaml
-    url: ${MONGODB_URI:mongodb://localhost:27017/payment_db}
+    enabled: false
 
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}
@@ -24,7 +22,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          public-key-location: file:${JWT_PUBLIC_KEY_PATH}
+          public-key-location: ${JWT_PUBLIC_KEY_PATH}
 
 app:
   kafka:
